@@ -125,6 +125,9 @@ const reports = [
     pages: [["sq1network", "Spot vs Primary"], ["sq2clientbenchmark", "Client Benchmark"], ["sq3clientlane", "Client & Lane Drill-down"]] }
 ];
 
+// Language and number format of every report, whatever the visitor's browser uses.
+const locale = "en-US";
+
 const $ = id => document.getElementById(id);
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const hash = (r, p) => "#" + slug(r.name) + "/" + slug(p[1]);
@@ -175,7 +178,7 @@ function show() {
     });
   }
 
-  const url = r.link + "&pageName=" + p[0];
+  const url = r.link + "&pageName=" + p[0] + "&language=" + locale + "&formatLocale=" + locale;
   $("title").children[2].href = url;
   document.title = r.name + " | Julio Verdugo, Power BI portfolio";
   [...$("tabs").children].forEach((b, i) => {
