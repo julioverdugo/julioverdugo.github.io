@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julio Verdugo | Power BI portfolio</title>
+<meta name="description" content="Interactive Power BI reports for a simulated GB retail transport operation.">
+<style>
+  body { margin: 0; background: #fff; color: #4A1B0C; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 20px; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; }
+  p { max-width: 70ch; margin: 8px 0 24px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; padding: 8px 14px; border: 1px solid #993C1D; border-radius: 4px; background: #fff; color: #993C1D; cursor: pointer; }
+  button[aria-pressed="true"] { background: #993C1D; color: #fff; }
+  button:focus-visible { outline: 3px solid #4A1B0C; outline-offset: 2px; }
+  #about { margin: 20px 0 12px; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9.6; border: 1px solid #C9977F; box-sizing: border-box; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Julio Verdugo, Power BI portfolio</h1>
+  <p>Interactive reports for a simulated retail transport operation in Great Britain. All data is synthetic, including company and people names.</p>
+  <nav id="menu" aria-label="Reports"></nav>
+  <p id="about" aria-live="polite">Reports are being published. Please check back soon.</p>
+  <iframe id="report" title="Power BI report" allowfullscreen hidden></iframe>
+</main>
+<script>
+// Paste each Publish to web link between the quotes in "link".
+// A report stays hidden until it has a link.
+const reports = [
+  { name: "Hub Position",         link: "https://app.powerbi.com/view?r=eyJrIjoiM2VhNzVkMWQtNGRjYi00NmYzLThkYzktNDg2NmYwMjkyZDM4IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How many pallets are due tomorrow, and is there enough trailer capacity to move them?" },
+  { name: "Traffic KPI",          link: "", about: "Are volumes and routes running to plan, and how full is the fleet?" },
+  { name: "Collections Planning", link: "", about: "Which collections still need a vehicle, and how soon are they due?" },
+  { name: "Capacity Utilization", link: "", about: "How well is each trailer filled, and how many trips does it make a day?" },
+  { name: "Aged Pallets",         link: "", about: "What stock has been in the hub too long?" },
+  { name: "Scan Status",          link: "", about: "Where do the scan records disagree with what physically moved?" },
+  { name: "Retail Dashboard",     link: "", about: "Is the largest retail customer getting on-time pickups and deliveries?" },
+  { name: "Ops KPIs",             link: "", about: "How do demand, execution, hub stock and dwell time compare across the operation?" },
+  { name: "Trader Reports",       link: "", about: "Which customers are growing or declining against last month?" },
+  { name: "Spot Quotes",          link: "", about: "How do spot rates compare with primary rates, by client and lane?" }
+];
+
+const menu = document.getElementById("menu");
+const about = document.getElementById("about");
+const frame = document.getElementById("report");
+
+reports.filter(r => r.link).forEach((r, i) => {
+  const b = document.createElement("button");
+  b.textContent = r.name;
+  b.onclick = () => {
+    menu.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    about.textContent = r.about;
+    frame.title = r.name + " report";
+    frame.src = r.link;
+    frame.hidden = false;
+  };
+  b.setAttribute("aria-pressed", "false");
+  menu.append(b);
+  if (i === 0) b.click();
+});
+</script>
+</body>
+</html>
