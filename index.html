@@ -4,63 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Julio Verdugo | Power BI portfolio</title>
-<meta name="description" content="Interactive Power BI reports for a simulated GB retail transport operation.">
+<meta name="description" content="Ten interactive Power BI reports for a simulated GB retail transport operation, by Julio Verdugo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%234A1B0C'/%3E%3Crect x='4' y='19' width='8' height='8' rx='1.5' fill='%23D85A30'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1.5' fill='%23F0997B'/%3E%3Crect x='20' y='5' width='8' height='8' rx='1.5' fill='%23F5C4B3'/%3E%3C/svg%3E">
 <style>
-  body { margin: 0; background: #fff; color: #4A1B0C; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
-  main { max-width: 1280px; margin: 0 auto; padding: 32px 20px; }
-  h1 { margin: 0; font-size: 32px; line-height: 1.2; }
-  p { margin: 8px 0 24px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; }
-  button { font: inherit; padding: 8px 14px; border: 1px solid #993C1D; border-radius: 4px; background: #fff; color: #993C1D; cursor: pointer; }
-  button[aria-pressed="true"] { background: #993C1D; color: #fff; }
-  button:focus-visible { outline: 3px solid #4A1B0C; outline-offset: 2px; }
-  #about { margin: 20px 0 12px; }
-  iframe { display: block; width: 100%; aspect-ratio: 16 / 9.6; border: 1px solid #C9977F; box-sizing: border-box; }
-  [hidden] { display: none; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; display: grid; grid-template: 60px minmax(0, 1fr) / 232px minmax(0, 1fr); background: #F3F0EE; color: #4A1B0C; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  button, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #D85A30; outline-offset: -2px; }
+
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 20px 0 10px; background: #4A1B0C; color: #fff; }
+  header img { height: 40px; }
+  header h1 { margin: 0 0 0 6px; padding-left: 20px; border-left: 1px solid #8A5A48; font-size: 16px; font-weight: 600; }
+  header .author { margin-left: auto; color: #F5C4B3; }
+  #toggle { width: 40px; height: 40px; border: 0; border-radius: 4px; background: none; color: #fff; }
+  #toggle:hover { background: #6B3322; }
+
+  #side { overflow-y: auto; display: flex; flex-direction: column; padding: 10px 0; background: #fff; border-right: 1px solid #E3D6CF; }
+  #side h2 { margin: 10px 20px 2px; font-size: 12px; font-weight: 600; color: #7A4630; }
+  #side button { width: 100%; padding: 8px 20px 8px 17px; border: 0; border-left: 3px solid transparent; background: none; text-align: left; }
+  #side button:hover { background: #FBF5F1; }
+  #side button[aria-current] { border-left-color: #993C1D; background: #F8E6DE; font-weight: 600; }
+  #side p { margin: auto 20px 0; padding-top: 16px; font-size: 12px; color: #7A4630; }
+  body.closed { grid-template-columns: 0 minmax(0, 1fr); }
+  body.closed #side { visibility: hidden; border: 0; }
+
+  main { min-width: 0; overflow-y: auto; display: flex; flex-direction: column; }
+  #bar { padding: 10px 20px 0; background: #fff; border-bottom: 1px solid #E3D6CF; }
+  #pick { display: none; }
+  #title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  #title h2 { margin: 0; font-size: 18px; font-weight: 600; }
+  #title p { margin: 0; }
+  #title a { margin-left: auto; color: #993C1D; }
+  #tabs { display: flex; overflow-x: auto; margin: 4px 0 0 -12px; }
+  #tabs button { flex: none; padding: 8px 12px; border: 0; border-bottom: 3px solid transparent; background: none; }
+  #tabs button:hover { background: #FBF5F1; }
+  #tabs button[aria-selected="true"] { border-bottom-color: #993C1D; color: #993C1D; font-weight: 600; }
+
+  /* A report page is 16:9. Power BI adds about 70px of controls below it. */
+  #stage { flex: none; position: relative; width: min(100%, max(960px, calc((100vh - 60px - 82px - 24px - 70px) * 16 / 9))); margin: 0 auto; padding: 12px 20px; }
+  #stage iframe { position: relative; display: block; width: 100%; height: calc(100cqw * 9 / 16 + 70px); border: 0; }
+  #wrap { container-type: inline-size; position: relative; background: #fff; border: 1px solid #E3D6CF; }
+  #wrap::before { content: "Loading report"; position: absolute; inset: 0; display: grid; place-items: center; color: #7A4630; }
+
+  @media (max-width: 800px) {
+    body, body.closed { grid-template-columns: minmax(0, 1fr); }
+    #side, #toggle, header .author { display: none; }
+    header { padding-left: 16px; }
+    header h1 { padding-left: 14px; }
+    #bar { padding: 12px 16px 0; }
+    #pick { display: block; width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #993C1D; border-radius: 4px; background: #fff; font-size: 16px; }
+    #title h2 { display: none; }
+    #title a { margin: 4px 0 0; }
+    #stage { padding: 8px; }
+  }
 </style>
 </head>
 <body>
+<header>
+  <button id="toggle" aria-label="Show or hide the report menu" aria-expanded="true" aria-controls="side">
+    <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>
+  </button>
+  <img src="data:image/png;base64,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" alt="JVP Consultant">
+  <h1>Transport operations reporting</h1>
+  <span class="author">Julio Verdugo, Power BI portfolio</span>
+</header>
+<nav id="side" aria-label="Reports"></nav>
 <main>
-  <h1>Julio Verdugo, Power BI portfolio</h1>
-  <p>Interactive reports for a simulated retail transport operation in Great Britain. All data is synthetic, including company and people names.</p>
-  <nav id="menu" aria-label="Reports"></nav>
-  <p id="about" aria-live="polite">Reports are being published. Please check back soon.</p>
-  <iframe id="report" title="Power BI report" allowfullscreen hidden></iframe>
+  <div id="bar">
+    <select id="pick" aria-label="Choose a report"></select>
+    <div id="title"><h2></h2><p></p><a target="_blank" rel="noopener">Open in new tab</a></div>
+    <div id="tabs" role="tablist" aria-label="Report pages"></div>
+  </div>
+  <div id="stage"><div id="wrap"></div></div>
 </main>
 <script>
-// Paste each Publish to web link between the quotes in "link".
-// A report stays hidden until it has a link.
+// To add a page tab: ["page ID", "tab name"]. The page ID is the last part of
+// the address when that page is open in app.powerbi.com.
 const reports = [
-  { name: "Hub Position",         link: "https://app.powerbi.com/view?r=eyJrIjoiM2VhNzVkMWQtNGRjYi00NmYzLThkYzktNDg2NmYwMjkyZDM4IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How many pallets are due tomorrow, and is there enough trailer capacity to move them?" },
-  { name: "Traffic KPI",          link: "https://app.powerbi.com/view?r=eyJrIjoiZTI4NTk3NTctN2Q4ZC00NDA0LWJlOGMtM2I2ZTc2MDk5YzZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Are volumes and routes running to plan, and how full is the fleet?" },
-  { name: "Collections Planning", link: "https://app.powerbi.com/view?r=eyJrIjoiNThiNDI2OWUtMzNjOC00M2E3LTk0ZDktMjdhNGIwZTJmZDFiIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Which collections still need a vehicle, and how soon are they due?" },
-  { name: "Capacity Utilization", link: "https://app.powerbi.com/view?r=eyJrIjoiMjhmMGMxMTEtN2E4NC00YzA2LWIxNzktZDliNmRlZGE4NDYzIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How well is each trailer filled, and how many trips does it make a day?" },
-  { name: "Aged Pallets",         link: "https://app.powerbi.com/view?r=eyJrIjoiZGJkOTUzYjctNmRlZi00NmQwLTlhODctNTFiNWQ2Y2Y2M2FhIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "What stock has been in the hub too long?" },
-  { name: "Scan Status",          link: "https://app.powerbi.com/view?r=eyJrIjoiMGNiZDdmNmUtOGRmNi00ZmM4LWI2YzAtYzlhODdkYzcxYmM1IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Where do the scan records disagree with what physically moved?" },
-  { name: "Retail Dashboard",     link: "https://app.powerbi.com/view?r=eyJrIjoiOTI2YWU0YTktNDg0Yy00OWRhLWIxZWItYTdmYWI5NzMwMjExIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Is the largest retail customer getting on-time pickups and deliveries?" },
-  { name: "Ops KPIs",             link: "https://app.powerbi.com/view?r=eyJrIjoiNWQxM2M2M2ItOTIzMy00ODlmLWE2MDAtNTE3NjAxYTFjZWZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How do demand, execution, hub stock and dwell time compare across the operation?" },
-  { name: "Trader Reports",       link: "https://app.powerbi.com/view?r=eyJrIjoiODdiMDkxZjctNmJiZS00NWMwLWEwMmYtZWU1YmQ0YmU5MTM0IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Which customers are growing or declining against last month?" },
-  { name: "Spot Quotes",          link: "https://app.powerbi.com/view?r=eyJrIjoiMDcxOTU0ZjctMTNhNC00YmY0LTllMjItZDE3MDZiMTI3YTRjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How do spot rates compare with primary rates, by client and lane?" }
+  { group: "Hub", name: "Hub Position",
+    about: "How many pallets are due tomorrow, and is there enough trailer capacity to move them?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiM2VhNzVkMWQtNGRjYi00NmYzLThkYzktNDg2NmYwMjkyZDM4IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["hp1hubposition000001", "Hub Position"], ["hp2volumepatterns002", "Volume Patterns"]] },
+  { group: "Hub", name: "Aged Pallets",
+    about: "What stock has been in the hub too long?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiZGJkOTUzYjctNmRlZi00NmQwLTlhODctNTFiNWQ2Y2Y2M2FhIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["ap1warehouseposition", "Warehouse Position"], ["ap2ageingthroughput0", "Ageing & Throughput"], ["ap3scancompliance000", "Scan Compliance"]] },
+  { group: "Hub", name: "Scan Status",
+    about: "Where do the scan records disagree with what physically moved?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMGNiZDdmNmUtOGRmNi00ZmM4LWI2YzAtYzlhODdkYzcxYmM1IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["ss1hubthroughput", "Hub Throughput"], ["ss2scangaps", "Scan Gaps"], ["ss3dwell", "Dwell"], ["ss4heldfreight", "Held Freight"]] },
+  { group: "Transport", name: "Traffic KPI",
+    about: "Are volumes and routes running to plan, and how full is the fleet?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiZTI4NTk3NTctN2Q4ZC00NDA0LWJlOGMtM2I2ZTc2MDk5YzZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["db809b842cb1a51dd415", "Traffic KPI"], ["9f44c5b8b239358172d4", "Capacity Mix & Loading"], ["3daef81587138bdcc235", "Weekday Pattern"]] },
+  { group: "Transport", name: "Collections Planning",
+    about: "Which collections still need a vehicle, and how soon are they due?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiNThiNDI2OWUtMzNjOC00M2E3LTk0ZDktMjdhNGIwZTJmZDFiIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["a1c0lle4ct1onb0ard0001", "Collection Board"], ["b2b0ardh1st0ry00000002", "Board History"]] },
+  { group: "Transport", name: "Capacity Utilization",
+    about: "How well is each trailer filled, and how many trips does it make a day?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMjhmMGMxMTEtN2E4NC00YzA2LWIxNzktZDliNmRlZGE4NDYzIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["cu1fleetutilisation01", "Fleet Utilization"], ["cu2truckutilisation02", "Truck Utilization"], ["cu3truckactivity0003", "Truck Activity"]] },
+  { group: "Service", name: "Ops KPIs",
+    about: "How do demand, execution, hub stock and dwell time compare across the operation?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiNWQxM2M2M2ItOTIzMy00ODlmLWE2MDAtNTE3NjAxYTFjZWZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["op1demandrevenue", "Demand & Revenue"], ["op2executionplan", "Execution vs Plan"], ["op3hubstock", "Hub Stock"], ["op4hubdwell", "Hub Dwell"]] },
+  { group: "Service", name: "Retail Dashboard",
+    about: "Is the largest retail customer getting on-time pickups and deliveries?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiOTI2YWU0YTktNDg0Yy00OWRhLWIxZWItYTdmYWI5NzMwMjExIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["rd1serviceoverview", "Service Overview"], ["rd2windowstransit", "Delivery Windows & Transit"], ["rd3exceptions", "Exceptions & Recovery"]] },
+  { group: "Commercial", name: "Trader Reports",
+    about: "Which customers are growing or declining against last month?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiODdiMDkxZjctNmJiZS00NWMwLWEwMmYtZWU1YmQ0YmU5MTM0IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["tr1tradingoverview", "Trading Overview"], ["tr2customerperformance", "Customer Performance"], ["tr3customerscorecard", "Customer Scorecard"]] },
+  { group: "Commercial", name: "Spot Quotes",
+    about: "How do spot rates compare with primary rates, by client and lane?",
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMDcxOTU0ZjctMTNhNC00YmY0LTllMjItZDE3MDZiMTI3YTRjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9",
+    pages: [["sq1network", "Spot vs Primary"], ["sq2clientbenchmark", "Client Benchmark"], ["sq3clientlane", "Client & Lane Drill-down"]] }
 ];
 
-const menu = document.getElementById("menu");
-const about = document.getElementById("about");
-const frame = document.getElementById("report");
+const $ = id => document.getElementById(id);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const hash = (r, p) => "#" + slug(r.name) + "/" + slug(p[1]);
+let current = null;
 
-reports.filter(r => r.link).forEach((r, i) => {
-  const b = document.createElement("button");
-  b.textContent = r.name;
-  b.onclick = () => {
-    menu.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    about.textContent = r.about;
-    frame.title = r.name + " report";
-    frame.src = r.link;
-    frame.hidden = false;
-  };
-  b.setAttribute("aria-pressed", "false");
-  menu.append(b);
-  if (i === 0) b.click();
-});
+function add(parent, tag, text, onclick) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (onclick) e.onclick = onclick;
+  parent.append(e);
+  return e;
+}
+
+let group = "", box;
+for (const r of reports) {
+  if (r.group !== group) {
+    group = r.group;
+    add($("side"), "h2", group);
+    box = add($("pick"), "optgroup", "");
+    box.label = group;
+  }
+  const go = () => { location.hash = hash(r, r.pages[0]); };
+  r.button = add($("side"), "button", r.name, go);
+  r.option = add(box, "option", r.name);
+  r.option.value = hash(r, r.pages[0]);
+}
+add($("side"), "p", "Simulated operation in Great Britain. All data is synthetic, including company and people names.");
+$("pick").onchange = e => { location.hash = e.target.value; };
+
+function show() {
+  const [rs, ps] = location.hash.slice(1).split("/");
+  const r = reports.find(x => slug(x.name) === rs) || reports[0];
+  const p = r.pages.find(x => slug(x[1]) === ps) || r.pages[0];
+
+  if (r !== current) {
+    current = r;
+    reports.forEach(x => x.button.removeAttribute("aria-current"));
+    r.button.setAttribute("aria-current", "page");
+    r.option.selected = true;
+    $("title").children[0].textContent = r.name;
+    $("title").children[1].textContent = r.about;
+    $("tabs").replaceChildren();
+    $("wrap").replaceChildren();
+    r.frames = {};
+    r.pages.forEach(x => {
+      const b = add($("tabs"), "button", x[1], () => { location.hash = hash(r, x); });
+      b.setAttribute("role", "tab");
+    });
+  }
+
+  const url = r.link + "&pageName=" + p[0];
+  $("title").children[2].href = url;
+  document.title = r.name + " | Julio Verdugo, Power BI portfolio";
+  [...$("tabs").children].forEach((b, i) => {
+    b.setAttribute("aria-selected", r.pages[i] === p);
+    if (r.pages[i] === p) $("tabs").scrollLeft = b.offsetLeft - 60;
+  });
+
+  // Pages already opened stay loaded, so going back to a tab keeps its filters.
+  if (!r.frames[p[0]]) {
+    const f = document.createElement("iframe");
+    f.title = r.name + ", " + p[1];
+    f.allowFullscreen = true;
+    f.src = url;
+    $("wrap").append(f);
+    r.frames[p[0]] = f;
+  }
+  for (const id in r.frames) r.frames[id].hidden = id !== p[0];
+}
+
+$("tabs").onkeydown = e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const t = [...$("tabs").children];
+  t[(t.indexOf(document.activeElement) + step + t.length) % t.length].focus();
+};
+$("toggle").onclick = () => {
+  $("toggle").setAttribute("aria-expanded", !document.body.classList.toggle("closed"));
+};
+addEventListener("hashchange", show);
+show();
 </script>
 </body>
 </html>
