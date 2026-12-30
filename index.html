@@ -32,15 +32,15 @@
 // A report stays hidden until it has a link.
 const reports = [
   { name: "Hub Position",         link: "https://app.powerbi.com/view?r=eyJrIjoiM2VhNzVkMWQtNGRjYi00NmYzLThkYzktNDg2NmYwMjkyZDM4IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How many pallets are due tomorrow, and is there enough trailer capacity to move them?" },
-  { name: "Traffic KPI",          link: "", about: "Are volumes and routes running to plan, and how full is the fleet?" },
-  { name: "Collections Planning", link: "", about: "Which collections still need a vehicle, and how soon are they due?" },
-  { name: "Capacity Utilization", link: "", about: "How well is each trailer filled, and how many trips does it make a day?" },
-  { name: "Aged Pallets",         link: "", about: "What stock has been in the hub too long?" },
-  { name: "Scan Status",          link: "", about: "Where do the scan records disagree with what physically moved?" },
-  { name: "Retail Dashboard",     link: "", about: "Is the largest retail customer getting on-time pickups and deliveries?" },
-  { name: "Ops KPIs",             link: "", about: "How do demand, execution, hub stock and dwell time compare across the operation?" },
-  { name: "Trader Reports",       link: "", about: "Which customers are growing or declining against last month?" },
-  { name: "Spot Quotes",          link: "", about: "How do spot rates compare with primary rates, by client and lane?" }
+  { name: "Traffic KPI",          link: "https://app.powerbi.com/view?r=eyJrIjoiZTI4NTk3NTctN2Q4ZC00NDA0LWJlOGMtM2I2ZTc2MDk5YzZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Are volumes and routes running to plan, and how full is the fleet?" },
+  { name: "Collections Planning", link: "https://app.powerbi.com/view?r=eyJrIjoiNThiNDI2OWUtMzNjOC00M2E3LTk0ZDktMjdhNGIwZTJmZDFiIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Which collections still need a vehicle, and how soon are they due?" },
+  { name: "Capacity Utilization", link: "https://app.powerbi.com/view?r=eyJrIjoiMjhmMGMxMTEtN2E4NC00YzA2LWIxNzktZDliNmRlZGE4NDYzIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How well is each trailer filled, and how many trips does it make a day?" },
+  { name: "Aged Pallets",         link: "https://app.powerbi.com/view?r=eyJrIjoiZGJkOTUzYjctNmRlZi00NmQwLTlhODctNTFiNWQ2Y2Y2M2FhIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "What stock has been in the hub too long?" },
+  { name: "Scan Status",          link: "https://app.powerbi.com/view?r=eyJrIjoiMGNiZDdmNmUtOGRmNi00ZmM4LWI2YzAtYzlhODdkYzcxYmM1IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Where do the scan records disagree with what physically moved?" },
+  { name: "Retail Dashboard",     link: "https://app.powerbi.com/view?r=eyJrIjoiOTI2YWU0YTktNDg0Yy00OWRhLWIxZWItYTdmYWI5NzMwMjExIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Is the largest retail customer getting on-time pickups and deliveries?" },
+  { name: "Ops KPIs",             link: "https://app.powerbi.com/view?r=eyJrIjoiNWQxM2M2M2ItOTIzMy00ODlmLWE2MDAtNTE3NjAxYTFjZWZjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How do demand, execution, hub stock and dwell time compare across the operation?" },
+  { name: "Trader Reports",       link: "https://app.powerbi.com/view?r=eyJrIjoiODdiMDkxZjctNmJiZS00NWMwLWEwMmYtZWU1YmQ0YmU5MTM0IiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "Which customers are growing or declining against last month?" },
+  { name: "Spot Quotes",          link: "https://app.powerbi.com/view?r=eyJrIjoiMDcxOTU0ZjctMTNhNC00YmY0LTllMjItZDE3MDZiMTI3YTRjIiwidCI6ImY2NGY0ZTYzLTBhNmUtNDExMS1iMWQ3LTYzOTJkMzFkYmJhMCJ9", about: "How do spot rates compare with primary rates, by client and lane?" }
 ];
 
 const menu = document.getElementById("menu");
